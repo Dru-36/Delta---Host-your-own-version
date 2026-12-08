@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static hosting on Cloudflare (Workers static assets), plus Worker endpoints for the Google Health
+  // connection and AI meal parsing. Only /api/* reaches the Worker; everything else is served as assets.
+  //
+  // Before your first deploy, replace the three YOUR_… values below (see README › Deploy your own).
+  "name": "delta",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Workers AI (open-weight Llama) on the account's free daily allowance.
+  "ai": { "binding": "AI", "remote": true },
+  // OWNER_EMAIL: the one Google account allowed to use the Worker. GOOGLE_HEALTH_CLIENT_ID is public
+  // (it appears in the consent URL). SUPABASE_URL, SUPABASE_ANON_KEY, GOOGLE_HEALTH_CLIENT_SECRET and
+  // HEALTH_TOKEN_KEY are Worker secrets, set with `npx wrangler secret put` (README).
+  "vars": {
+    "OWNER_EMAIL": "YOUR_EMAIL@example.com",
+    "GOOGLE_HEALTH_CLIENT_ID": "YOUR_CLIENT_ID.apps.googleusercontent.com"
+  },
+  // The Google Health connection: the encrypted refresh token and short-lived OAuth state.
+  // Create it with `npx wrangler kv namespace create HEALTH` and paste the id here.
+  "kv_namespaces": [{ "binding": "HEALTH", "id": "YOUR_KV_NAMESPACE_ID" }]
+}

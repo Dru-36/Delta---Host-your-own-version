@@ -1,0 +1,39 @@
+Delta (formerly Protocol)
+Third-party notices
+
+Protocol's health scoring (src/domain/health/) is derived from Pulse, which in turn ports scoring
+from noop. Both are licensed under the PolyForm Noncommercial License 1.0.0:
+https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Delta as a whole is licensed under the PolyForm Noncommercial License 1.0.0 (see LICENSE). The
+derived files may be used, changed and shared only for noncommercial purposes, under that licence.
+
+Required notices, reproduced from Pulse's LICENSE:
+
+Required Notice: Copyright (c) 2026 Aditya Jindal (https://github.com/adityaongit)
+Required Notice: Copyright 2026 NoopApp (https://github.com/ryanbr/noop), for the scoring code ported in src/core/scoring/
+
+Sources
+- Pulse: https://github.com/adityaongit/pulse
+- noop: https://github.com/ryanbr/noop
+
+Derived files in Protocol (each carries a header comment pointing here)
+
+  src/domain/health/baselines.ts      from Pulse src/core/scoring/baselines.ts (noop Baselines.kt)
+  src/domain/health/recovery.ts       from Pulse src/core/scoring/recovery.ts and drivers.ts (noop)
+  src/domain/health/sleep.ts          from Pulse src/core/scoring/sleep.ts (noop RestScorer, SleepDebt)
+  src/domain/health/strain.ts         from Pulse src/core/scoring/strain.ts (noop StrainScorer)
+  src/domain/health/sleepRegularity.ts  from Pulse src/core/algorithms/sleepRegularity.ts
+  src/domain/health/sleepPlanner.ts   from Pulse src/core/algorithms/sleepPlanner.ts
+  src/domain/health/strainTarget.ts   from Pulse src/core/algorithms/strainTarget.ts
+  src/domain/health/healthMonitor.ts  from Pulse src/core/algorithms/healthMonitor.ts
+  src/domain/health/fitnessLevel.ts   from Pulse src/core/algorithms/fitnessLevel.ts
+  src/domain/health/healthspan.ts     from Pulse src/core/algorithms/healthspan.ts and healthspanFactor.ts
+  src/domain/health/config.ts         constants taken from the files above
+
+All of them were modified: they read Google's daily data instead of minute heart rate, and apply
+fixes from Pulse's own evidence reviews (docs/research/recovery-readiness.md, strain-load.md,
+sleep.md). Each file's header lists its changes.
+
+Not derived (Protocol's own): src/domain/health/coach.ts, days.ts, index.ts, pulseAgeWeeks.ts,
+types.ts, testDays.ts and the tests.

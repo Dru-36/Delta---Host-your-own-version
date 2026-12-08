@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delta privacy policy</title>
+    <style>
+      :root {
+        --bg: #f3efe7;
+        --fg: #1c1915;
+        --muted: #6f675c;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0b0a;
+          --fg: #f6f1e8;
+          --muted: #a39b90;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font: 17px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 32px 16px 48px;
+      }
+      h1 {
+        font: 400 40px/1.1 'Iowan Old Style', Palatino, Georgia, serif;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 19px;
+        margin: 28px 0 6px;
+      }
+      p,
+      li {
+        text-wrap: pretty;
+      }
+      .muted {
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Delta privacy policy</h1>
+      <p class="muted">Last updated 26 October 2026</p>
+
+      <p>
+        Delta is a personal training log built for, and used by, one person: its owner. It is not offered to the
+        public. This page explains what data it handles and where that data goes.
+      </p>
+
+      <h2>What Delta stores</h2>
+      <ul>
+        <li>Workouts you log: exercises, sets, weights, reps, notes and dates.</li>
+        <li>Body data you enter, such as weigh-ins and measurements, and the days you mark as rest.</li>
+        <li>
+          If you connect Google Health (Fitbit): daily summaries of sleep, heart rate variability, resting heart rate,
+          blood oxygen, breathing rate, skin temperature, steps, Active Zone Minutes and cardio fitness.
+        </li>
+      </ul>
+
+      <h2>Where it is kept</h2>
+      <ul>
+        <li>On your phone, in the app's local storage, so it works offline.</li>
+        <li>In the owner's Supabase database, protected so only the signed-in owner can read or change it.</li>
+        <li>The app is served by Cloudflare. Its server code only checks that requests come from the owner.</li>
+      </ul>
+
+      <h2>Google user data</h2>
+      <ul>
+        <li>
+          Sign-in uses your Google account through Supabase. Delta receives your email address to confirm you are
+          the owner.
+        </li>
+        <li>
+          Google Health access is read-only. Delta requests only the sleep, health metrics and activity scopes and
+          never writes to your Google or Fitbit data.
+        </li>
+        <li>
+          The Google access token is stored encrypted on Cloudflare and is used only to fetch your daily summaries for
+          display in the app. It is never sent to the app or stored in the database.
+        </li>
+        <li>
+          Google user data is not sold, shared with anyone, used for advertising, or used to train AI models. Its use
+          complies with the Google API Services User Data Policy, including the Limited Use requirements.
+        </li>
+      </ul>
+
+      <h2>Your control</h2>
+      <ul>
+        <li>Disconnect Google Health in Settings at any time. This deletes the stored token.</li>
+        <li>You can also revoke access from your Google Account's security settings.</li>
+        <li>Settings can export all your data, and deleted workouts are removed for good after 30 days.</li>
+      </ul>
+
+      <h2>Tracking</h2>
+      <p>Delta has no ads, no analytics and no third-party trackers.</p>
+    </main>
+  </body>
+</html>

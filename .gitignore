@@ -1,0 +1,21 @@
+node_modules
+dist
+dev-dist
+.env
+.env.local
+*.tsbuildinfo
+playwright-report
+test-results
+.DS_Store
+supabase/.temp
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example
+dist-e2e
+.claude/worktrees/
+
+# graphify knowledge graph (rebuilt locally by git hooks)
+graphify-out/

@@ -1,0 +1,373 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Lab: a performance lab. Clinical (light, default) is the lab report: cool white graph paper, white cards,
+ * mono readings. Lab Night (dark) is the same lab after hours: graphite, glowing instruments.
+ * Colour has one job each: cobalt = act (buttons, selection) and "better" in Clinical; lime = records,
+ * and "better" at night; orange = worse. Ink carries data. No red.
+ * `--pr` is the record colour for text and strokes (readable on the ground); `--pr-fill` is the lime
+ * for record fills, with `--pr-fg` on top.
+ */
+:root {
+  --bg: #f4f6f4;
+  --surface: #ffffff;
+  --surface-2: #e8ece8;
+  --fg: #0f1411;
+  --muted: #5b645e;
+  --ghost: #8c948e;
+  --line: #dce2dc;
+  --grid: rgba(15, 20, 17, 0.06);
+  --accent: #1f47d6;
+  --accent-fg: #ffffff;
+  --beat: #1f47d6;
+  --beat-fg: #ffffff;
+  --match: #5b645e;
+  --danger: #c2410c;
+  --warn: #c2410c;
+  --pr: #3f7a00;
+  --pr-fill: #c6ff3d;
+  --pr-fg: #0f1411;
+  --chart: #0f1411;
+  --chart-grid: rgba(15, 20, 17, 0.08);
+  --protein: #1f47d6;
+  --carbs: #3f7a00;
+  --fat: #c2410c;
+  --material: rgba(255, 255, 255, 0.9);
+  --scrim: rgba(15, 20, 17, 0.35);
+  --sleep: #1f47d6;
+  --sage: #9db0f0;
+  --stone: #d3dad4;
+  --rose: #f3b49a;
+  --strain: #0f1411;
+  --recovery-green: #1f47d6;
+  --recovery-yellow: #a16207;
+  --recovery-red: #c2410c;
+  --font-serif: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #101412;
+  --surface: #181d1a;
+  --surface-2: #212823;
+  --fg: #eef2ee;
+  --muted: #8a948d;
+  --ghost: #5f6962;
+  --line: #2a322c;
+  --grid: rgba(255, 255, 255, 0.04);
+  --accent: #3d63ff;
+  --accent-fg: #ffffff;
+  --beat: #c6ff3d;
+  --beat-fg: #101412;
+  --match: #8a948d;
+  --danger: #ff7a45;
+  --warn: #ff7a45;
+  --pr: #c6ff3d;
+  --pr-fill: #c6ff3d;
+  --pr-fg: #101412;
+  --chart: #eef2ee;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --protein: #3d63ff;
+  --carbs: #c6ff3d;
+  --fat: #ff7a45;
+  --material: rgba(24, 29, 26, 0.9);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --sleep: #3d63ff;
+  --sage: #33437f;
+  --stone: #2c342e;
+  --rose: #7a4a36;
+  --strain: #eef2ee;
+  --recovery-green: #c6ff3d;
+  --recovery-yellow: #e3b341;
+  --recovery-red: #ff7a45;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-ghost: var(--ghost);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-beat: var(--beat);
+  --color-beat-fg: var(--beat-fg);
+  --color-match: var(--match);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-pr: var(--pr);
+  --color-pr-fill: var(--pr-fill);
+  --color-pr-fg: var(--pr-fg);
+  --color-chart: var(--chart);
+  --color-chart-grid: var(--chart-grid);
+  --color-protein: var(--protein);
+  --color-carbs: var(--carbs);
+  --color-fat: var(--fat);
+  --color-sleep: var(--sleep);
+  --color-strain: var(--strain);
+  --color-recovery-green: var(--recovery-green);
+  --color-recovery-yellow: var(--recovery-yellow);
+  --color-recovery-red: var(--recovery-red);
+  --color-sage: var(--sage);
+  --color-stone: var(--stone);
+  --color-rose: var(--rose);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: var(--fg);
+}
+/* The lab bench: a faint 20 px graph-paper grid behind everything. */
+body {
+  background: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+/* Short titles break into even lines; paragraphs avoid a lone last word. The longhand, in the base layer, so
+   `whitespace-nowrap` and `truncate` still win (the `text-wrap` shorthand would reset them to wrap). */
+@layer base {
+  h1,
+  h2,
+  h3,
+  .display,
+  .large-title,
+  .serif {
+    text-wrap-style: balance;
+  }
+  p {
+    text-wrap-style: pretty;
+  }
+}
+
+.tabular,
+.font-data {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+.font-display {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+  text-transform: none;
+}
+
+/* Titles and figures: Barlow Condensed, heavy italic, like a race number. Titles are upper case. */
+.large-title,
+.display,
+.serif,
+.figure {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: 0.005em;
+  line-height: 0.95;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.large-title,
+.display,
+.serif {
+  text-transform: uppercase;
+}
+.large-title {
+  font-size: 2.5rem;
+}
+.display {
+  font-size: 3.25rem;
+}
+/* The one sentence that interprets a screen (was a serif italic line): Inter, semibold, sentence case. */
+.serif.italic {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: -0.011em;
+  line-height: 1.35;
+  text-transform: none;
+}
+/* Labels above figures and sections read like instrument readings: mono, upper case. */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mono {
+  font-family: var(--font-mono);
+}
+
+.section-label {
+  padding-inline: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.006em;
+  color: var(--muted);
+}
+
+.segment {
+  background: var(--surface-2);
+}
+/* Selected is filled cobalt, as tabs and chips are. */
+.segment-on {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+.press:active {
+  transform: scale(0.97);
+}
+/* Time out of bed on the sleep timeline: hatched, so it reads apart from every stage. */
+.night-hatch {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--fg) 30%, transparent) 0 2px, transparent 2px 5px);
+}
+
+/*
+ * Grows a 36 px control's tap area to 44 px without moving anything. Needs 8 px of clear
+ * space to its neighbours (4 px each side); `hit-y` grows it vertically only.
+ */
+.hit,
+.hit-y {
+  position: relative;
+}
+.hit::after,
+.hit-y::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.hit-y::after {
+  inset-inline: 0;
+}
+
+.material {
+  background: var(--material);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+/* The tab bar floats clear of the page's edges and the home indicator; the current tab is filled cobalt. */
+.tabbar {
+  position: relative;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.35);
+}
+
+/* Sheets move with a spring in useSheetMotion, which also handles reduced motion. */
+.sheet-panel {
+  will-change: transform;
+}
+
+/*
+ * View transitions: tab switches (NavLink viewTransition) and withViewTransition crossfade
+ * the page quickly. The bottom chrome has its own name so it holds still instead of fading.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+.vt-chrome {
+  view-transition-name: chrome;
+}
+
+/* A dial's arc fills with a short spring (a touch of overshoot) when it appears. */
+.dial-arc {
+  transition: stroke-dashoffset 750ms cubic-bezier(0.34, 1.3, 0.5, 1);
+}
+
+/* Pulse Age orb: a very slow breath, only when motion is welcome. */
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orb-breathe {
+    transform-origin: 50% 50%;
+    animation: orb-breathe 9s ease-in-out infinite;
+  }
+}
+
+/* Welcome: the mark and lines rise in, the bar fills for as long as the screen holds. */
+@keyframes welcome-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes welcome-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-rise {
+    animation: welcome-rise 700ms ease-out both;
+  }
+  .welcome-fill {
+    transform-origin: left;
+    animation-name: welcome-fill;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1);
+    animation-fill-mode: both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial-arc {
+    transition: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+  .press,
+  .press:active {
+    transition: none;
+    transform: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .material,
+  .tabbar {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .material,
+  .tabbar {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .tabbar {
+    outline: 1px solid var(--fg);
+  }
+}
