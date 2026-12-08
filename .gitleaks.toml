@@ -1,0 +1,9 @@
+# gitleaks configuration for the secret scan (.github/workflows/secret-scan.yml).
+# Every default rule applies. The exercise library is exempt: its "key" fields are exercise ids
+# (for example "Landmine_180s"), which the generic API-key rule mistakes for secrets.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exercise library ids, not secrets"
+paths = ['''^seed/exercises\.json$''']
